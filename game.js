@@ -15,7 +15,7 @@ const screens = ["setup", "board", "question", "final"];
 const names = TEAMS.map(t => t.name);
 
 const TOPICS_IN_GAME = 4;
-const chosen = new Set([0, 1, 2, 3]); // номера выбранных тем
+const chosen = new Set(); // номера выбранных тем
 
 /* results: { "тема-вопрос": номер команды или -1, если никто не ответил } */
 let state = null;
@@ -339,7 +339,9 @@ function openFinal() {
 function newGame() {
   state = null;
   try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* не страшно */ }
+  chosen.clear();
   drawSetup();
+  drawTopics();
   show("setup");
 }
 
