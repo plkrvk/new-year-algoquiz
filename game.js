@@ -5,8 +5,8 @@ const TEAMS = [
   { name: "Синие птицы", img: "bird", color: "#1C8CD4", text: "#fff" },
   { name: "Космоёлки", img: "triangle", color: "#5F2B7A", text: "#fff" }
 ];
-/* Сколько лампочек предложить по умолчанию для 2, 3 и 4 команд */
-const DEFAULT_GOAL = { 2: 8, 3: 6, 4: 5 };
+/* Сколько огоньков на ёлке при 2, 3 и 4 командах */
+const GOAL = { 2: 7, 3: 6, 4: 5 };
 const BULB_COLORS = ["#FFD748", "#FF6F8F", "#FFFFFF", "#6FE9F0"];
 const SAVE_KEY = "algoritmika-new-year-quiz-2";
 
@@ -62,7 +62,7 @@ function show(id) {
 }
 
 /* ---------- Ёлка ---------- */
-/* Сколько лампочек на каждом ярусе сверху вниз */
+/* Сколько огоньков на каждом ярусе сверху вниз */
 const ROWS = { 4: [1, 1, 2], 5: [1, 2, 2], 6: [1, 2, 3], 7: [1, 2, 4], 8: [1, 3, 4] };
 
 function treeSVG(goal, lit, freshIndex) {
@@ -92,7 +92,7 @@ function treeSVG(goal, lit, freshIndex) {
       <circle class="halo" r="17"/><rect x="-3.5" y="-13" width="7" height="6"/><circle class="glass" r="9"/></g>`;
   }).join("");
   const full = lit >= goal;
-  return `<svg class="tree${full ? " full" : ""}" viewBox="0 0 200 262" role="img" aria-label="Горит лампочек: ${Math.min(lit, goal)} из ${goal}">
+  return `<svg class="tree${full ? " full" : ""}" viewBox="0 0 200 262" role="img" aria-label="Горит огоньков: ${Math.min(lit, goal)} из ${goal}">
     <rect x="89" y="222" width="22" height="36" fill="#8A4B1F"/>
     <path fill="#0C7F73" d="M100 108L188 232H12Z"/>
     <path fill="#0F9586" d="M100 62L166 164H34Z"/>
@@ -105,6 +105,7 @@ function treeSVG(goal, lit, freshIndex) {
 /* ---------- Экран 1. Настройка ---------- */
 function drawSetup() {
   const n = Number(document.querySelector("[name=n]:checked").value);
+  $("goalCount").textContent = GOAL[n];
   const box = $("teamsSetup");
   box.replaceChildren();
   for (let i = 0; i < n; i++) {
@@ -135,6 +136,10 @@ function drawTopics() {
       updateTopics();
     });
     label.append(box, el("span", "", topic.title));
+    if (topic.hint) {
+      label.dataset.hint = topic.hint;
+      box.setAttribute("aria-description", topic.hint);
+    }
     list.append(label);
   });
   updateTopics();
@@ -142,9 +147,7 @@ function drawTopics() {
 function updateTopics() {
   const left = TOPICS_IN_GAME - chosen.size;
   $("topicList").querySelectorAll("input").forEach(b => { b.disabled = left === 0 && !b.checked; });
-  $("topicsLabel").textContent = left === 0
-    ? "Темы: выбраны 4. Чтобы взять другую, снимите лишнюю"
-    : `Темы: выберите ещё ${left}`;
+  $("topicsLabel").textContent = `Выбрано ${chosen.size} из ${TOPICS_IN_GAME} тем`;
   $("start").disabled = left !== 0;
 }
 
@@ -153,7 +156,7 @@ function startGame() {
   const n = Number(document.querySelector("[name=n]:checked").value);
   state = {
     teams: TEAMS.slice(0, n).map((t, i) => names[i].trim() || t.name),
-    goal: Number(document.querySelector("[name=g]:checked").value),
+    goal: GOAL[n],
     topics: [...chosen].sort((a, b) => a - b),
     results: {},
     first: null,   // кто первым зажёг всю ёлку
@@ -321,7 +324,7 @@ function openFinal() {
       s.innerHTML = treeSVG(state.goal, scores[i], -1);
       s.prepend(mascot(i));
       plot.append(s, el("h3", "", state.teams[i]),
-        el("p", "", `${scores[i]} ${plural(scores[i], "лампочка", "лампочки", "лампочек")}`));
+        el("p", "", `${scores[i]} ${plural(scores[i], "огонёк", "огонька", "огоньков")}`));
       scene.append(plot);
     });
   ["heart", "square"].forEach(name => {
@@ -341,10 +344,7 @@ function newGame() {
 }
 
 /* ---------- Кнопки ---------- */
-$("teamCount").addEventListener("change", e => {
-  document.querySelector(`[name=g][value="${DEFAULT_GOAL[e.target.value]}"]`).checked = true;
-  drawSetup();
-});
+$("teamCount").addEventListener("change", drawSetup);
 $("setupForm").addEventListener("submit", e => { e.preventDefault(); startGame(); });
 $("showAnswer").addEventListener("click", () => reveal(true));
 $("toBoard").addEventListener("click", closeQuestion);

@@ -22,14 +22,10 @@
           <label><input type="radio" name="n" value="3"><span>3</span></label>
           <label><input type="radio" name="n" value="4"><span>4</span></label>
         </fieldset>
-        <fieldset class="count" id="goalCount">
-          <legend>Лампочек на ёлке</legend>
-          <label><input type="radio" name="g" value="4"><span>4</span></label>
-          <label><input type="radio" name="g" value="5"><span>5</span></label>
-          <label><input type="radio" name="g" value="6"><span>6</span></label>
-          <label><input type="radio" name="g" value="7"><span>7</span></label>
-          <label><input type="radio" name="g" value="8" checked><span>8</span></label>
-        </fieldset>
+        <div class="goal">
+          <p>Огоньков на ёлке</p>
+          <output id="goalCount" for="teamCount"></output>
+        </div>
       </div>
       <div class="options topics-row">
         <fieldset class="topics">
@@ -93,7 +89,7 @@
   </main>
 
   <dialog id="confirm">
-    <p>Начать новую игру? Зажжённые лампочки сбросятся.</p>
+    <p>Начать новую игру? Зажжённые огоньки сбросятся.</p>
     <div>
       <button class="btn" id="confirmNo" type="button">Отмена</button>
       <button class="btn primary" id="confirmYes" type="button">Начать новую</button>
