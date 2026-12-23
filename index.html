@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новогодняя своя игра — Алгоритмика</title>
+  <link rel="icon" href="img/logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Настройка команд -->
+  <main id="setup" class="screen setup">
+    <img class="logo" src="img/logo.svg" alt="Алгоритмика">
+    <img class="fly" src="img/arrow.svg" alt="">
+    <h1>Новогодняя<br>своя игра</h1>
+    <form id="setupForm">
+      <div class="options">
+        <fieldset class="count" id="teamCount">
+          <legend>Сколько команд</legend>
+          <label><input type="radio" name="n" value="2" checked><span>2</span></label>
+          <label><input type="radio" name="n" value="3"><span>3</span></label>
+          <label><input type="radio" name="n" value="4"><span>4</span></label>
+        </fieldset>
+        <fieldset class="count" id="goalCount">
+          <legend>Лампочек на ёлке</legend>
+          <label><input type="radio" name="g" value="4"><span>4</span></label>
+          <label><input type="radio" name="g" value="5"><span>5</span></label>
+          <label><input type="radio" name="g" value="6"><span>6</span></label>
+          <label><input type="radio" name="g" value="7"><span>7</span></label>
+          <label><input type="radio" name="g" value="8" checked><span>8</span></label>
+        </fieldset>
+      </div>
+      <div class="options topics-row">
+        <fieldset class="topics">
+          <legend id="topicsLabel" aria-live="polite"></legend>
+          <div id="topicList"></div>
+        </fieldset>
+        <button class="btn primary" id="start" type="submit">Начать игру</button>
+      </div>
+      <div class="snow teams-setup" id="teamsSetup"></div>
+    </form>
+  </main>
+
+  <!-- 2. Игровое поле -->
+  <main id="board" class="screen board" hidden>
+    <header>
+      <img class="logo" src="img/logo.svg" alt="Алгоритмика">
+      <p id="turn" aria-live="polite"></p>
+      <button class="link" id="toFinal" type="button" hidden>Итоги</button>
+      <button class="link" id="restart" type="button">Новая игра</button>
+    </header>
+    <div id="grid" class="grid"></div>
+    <div id="forest" class="snow forest"></div>
+  </main>
+
+  <!-- 3. Вопрос -->
+  <main id="question" class="screen question" hidden>
+    <div class="bubble">
+      <p class="topic" id="qTopic"></p>
+      <div class="qbody">
+        <p class="qtext" id="qText"></p>
+        <pre id="qCode" hidden></pre>
+        <div id="qLamps" class="lamps" hidden></div>
+      </div>
+      <div class="answer" id="qAnswer" hidden>
+        <p class="atext" id="aText"></p>
+        <p class="note" id="aNote"></p>
+      </div>
+    </div>
+    <div class="snow controls">
+      <img id="qHost" class="host" alt="">
+      <div class="judge">
+        <p id="judgeLabel">Кто первым ответил правильно?</p>
+        <div id="judgeTeams" class="judge-teams"></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="showAnswer" type="button">Показать ответ</button>
+        <button class="btn primary" id="toBoard" type="button">К полю</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 4. Финал -->
+  <main id="final" class="screen final" hidden>
+    <img class="logo" src="img/logo.svg" alt="Алгоритмика">
+    <h2 id="finalTitle"></h2>
+    <div class="options">
+      <button class="btn" id="backToBoard" type="button">Вернуться к полю</button>
+      <button class="btn primary" id="again" type="button">Новая игра</button>
+    </div>
+    <div class="snow final-scene" id="finalScene"></div>
+  </main>
+
+  <dialog id="confirm">
+    <p>Начать новую игру? Зажжённые лампочки сбросятся.</p>
+    <div>
+      <button class="btn" id="confirmNo" type="button">Отмена</button>
+      <button class="btn primary" id="confirmYes" type="button">Начать новую</button>
+    </div>
+  </dialog>
+
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
