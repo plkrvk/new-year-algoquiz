@@ -96,10 +96,23 @@ legend { padding: 0; margin-bottom: 8px; font-size: clamp(15px, 1.2vw, 20px); }
 .count input:checked + span { background: var(--purple); color: #fff; }
 .count input:focus-visible + span { outline: 4px solid var(--pink); outline-offset: 2px; }
 
+.goal p { margin-bottom: 8px; font-size: clamp(15px, 1.2vw, 20px); }
+.goal output { display: flex; align-items: center; height: clamp(48px, 4vw, 64px); font-size: clamp(30px, 2.9vw, 48px); font-weight: 800; line-height: 1; color: var(--purple); }
+
 .topics-row { flex-wrap: nowrap; margin-top: 2.2vh; }
 .topics { flex: 1; }
 #topicList { display: flex; flex-wrap: wrap; gap: 6px; }
-.topics label { cursor: pointer; }
+.topics label { position: relative; cursor: pointer; }
+/* Всплывающая подсказка к теме */
+.topics label[data-hint]::after {
+  content: attr(data-hint);
+  position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+  padding: .5em .8em; background: var(--ink); color: #fff;
+  font-size: clamp(14px, 1.1vw, 19px); white-space: nowrap;
+  visibility: hidden; opacity: 0; transition: opacity .15s; pointer-events: none;
+}
+.topics label[data-hint]:hover::after,
+.topics label[data-hint]:has(:focus-visible)::after { visibility: visible; opacity: 1; }
 .topics input { position: absolute; opacity: 0; }
 .topics span { display: block; padding: .5em .8em; background: #fff; color: var(--purple); font-size: clamp(15px, 1.25vw, 22px); font-weight: 700; }
 .topics label:hover span { background: var(--snow); }
